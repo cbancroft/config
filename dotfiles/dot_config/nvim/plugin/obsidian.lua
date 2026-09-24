@@ -1,0 +1,153 @@
+-- require('lazyload').on_vim_enter(function ()
+--   vim.pack.add({
+--     { src = 'https://github.com/obsidian-nvim/obsidian.nvim', version = vim.version.range('*') },
+--     { src = 'https://gihub.com/folke/snacks.nvim', version = vim.version.range('*') }, -- sub-dependency
+--   })
+--
+--   local vaults = {
+--     personal = { name = 'personal', path = 'C:\\Vault' }
+--   }
+--
+--   ---@param title string
+--   local function date_prefixed_id(title)
+--     return os.date('%Y-%m-%d' .. '-' .. title)
+--   end
+--
+--   require('obsidian').setup {
+--     workspaces = vim.tbl_values(vaults),
+--
+--     picker = {
+--       name = 'snacks.pick',
+--     },
+--
+--     daily_notes = {
+--       folder = 'periodic-notes/daily-notes',
+--       template = 'daily-note.md'
+--     },
+--
+--     attachments = {
+--       folder = './',
+--     },
+--
+--     templates = {
+--       folder = 'templates',
+--       date_format = '%Y-%m-%d',
+--       time_format = '%H:%M',
+--       substitutions = {},
+--       customizations = {
+--         ['meeting_notes'] = {
+--           notes_subdir = 'Meeting notes',
+--           node_id_func = date_prefixed_id,
+--         },
+--       },
+--     },
+--
+--     node_id_func = date_prefixed_id,
+--
+--     frontmatter = {
+--       enabled = true,
+--       sort = false,
+--       func = function (note)
+--         local frontmatter = note.frontmatter(note)
+--         frontmatter.id = note.id
+--         if frontmatter.tags == nil then
+--           frontmatter.tags = {}
+--         end
+--         if frontmatter.categories == nil then
+--           frontmatter.categories = {}
+--         end
+--         return frontmatter
+--       end,
+--     },
+--
+--     ui = { enable = false },
+--     legacy_commands = false,
+--   }
+--
+--   -- Use CWD specific vaults if any defined
+--   local function vault_for_cwd()
+--     local cwd = vim.fn.getcwd()
+--     -- TODO: Do any path matching here to determine other vaults to use
+--     return 'personal'
+--   end
+--
+--   -- A vault pinned via the switcher; nil means follow the cwd
+--   local vault_override ---@type string?
+--
+--   local function current_vault()
+--     return vault_override or vault_for_cwd()
+--   end
+--
+--   -- Obsidian commands act on the *active* workspace, so align it with the cwd
+--   -- before running them; otherwise notes land in the wrong vault. The active
+--   -- workspace defaults to the first one. Guarded to avoid Obsidian's "already
+--   -- in workspace" notification on every keypress.
+--   local function in_vault(action)
+--     local name = current_vault()
+--     ---@diagnostic disable-next-line: undefined-global
+--     if Obsidian.workspace.name ~= name then
+--       vim.cmd("Obsidian workspace " .. name)
+--     end
+--     action(vaults[name], name)
+--   end
+--
+--   -- Keymaps
+--   vim.keymap.set('n', '<leader>nW', function ()
+--     local choices = vim.tbl_keys(vaults)
+--     table.sort(choices)
+--     vim.ui.select(choices, {
+--       prompt = "Notes: vault",
+--       format_item = function(choice)
+--         return (current_vault() == choice and "* " or "  ") .. choice
+--       end,
+--     }, function (choice)
+--       if choice then
+--         vault_override = choice
+--       end
+--     end)
+--   end, { desc = "Notes: switch vault" })
+--
+--   vim.keymap.set('n', '<leader>ns', function ()
+--     in_vault(function (vault)
+--       ---@diagnostic disable-next-line: undefined-global
+--       Snacks.picker.grep({dirs = {vault.path} })
+--     end)
+--   end, { desc = "Notes: search text" })
+--
+--
+--   vim.keymap.set('n', '<leader>nf', function ()
+--     in_vault(function ()
+--       vim.cmd("Obsidian quick_switch")
+--     end)
+--   end, { desc = "Notes: search filenames" })
+--
+--   vim.keymap.set('n', '<leader>nn', function ()
+--     in_vault(function ()
+--       vim.cmd("Obsidian new")
+--     end)
+--   end, { desc = "Notes: new" })
+--
+--   vim.keymap.set('n', '<leader>nd', function ()
+--     in_vault(function ()
+--       vim.cmd("Obsidian today")
+--     end)
+--   end, { desc = "Notes: daily note" })
+--
+--   vim.keymap.set('n', '<leader>nt', function ()
+--     in_vault(function ()
+--       vim.cmd("Obsidian new_from_template")
+--     end)
+--   end, { desc = "Notes: new from template" })
+--
+--   vim.keymap.set('n', '<leader>nS', function ()
+--     in_vault(function (vault)
+--       vim.cmd.tabnew(vim.fs.joinpath(vault.path, 'scratchpad.md'))
+--     end)
+--   end, { desc = "Notes: scratchpad" })
+--
+--   vim.keymap.set('n', '<leader>no', function ()
+--     in_vault(function (_, name)
+--       vim.fn.jobstart({ "start", "obsidian://open?vault=" .. name })
+--     end)
+--   end, { desc = "Notes: open Obsidian" })
+-- end)
