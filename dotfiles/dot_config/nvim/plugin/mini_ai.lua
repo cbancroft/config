@@ -3,5 +3,5 @@ require('lazyload').on_vim_enter(function()
     { src = "https://github.com/nvim-mini/mini.ai", version = vim.version.range('*') },
   })
 
-  require('mini.ai').setup({})
+  require('mini.ai').setup({n_lines = 500})
 end)

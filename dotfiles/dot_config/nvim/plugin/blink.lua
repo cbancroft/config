@@ -6,7 +6,7 @@ vim.pack.add {
 }
 
 require('lazyload').on_vim_enter(function()
-  local default_sources = {'lazydev', 'lsp', 'path', 'snippets', 'buffer', 'lazydev' }
+  local default_sources = {'lsp', 'path', 'snippets', 'buffer', 'lazydev' }
 
   local providers = {
     snippets = {
@@ -58,6 +58,11 @@ require('lazyload').on_vim_enter(function()
         },
       },
       documentation = {auto_show = true },
+      accept = {
+        auto_brackets = {
+          enabled = true,
+        }
+      },
       menu = {
         draw = {
           treesitter = { 'lsp' },

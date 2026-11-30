@@ -8,12 +8,14 @@ if Config.use_nvim_treesitter then
       end,
     })
 
+    local merge = require('merge')
     vim.pack.add {
       { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
       { src = 'https://github.com/nvim-treesitter/nvim-treesitter-context' },
     }
 
     local custom_parsers = {}
+    merge(custom_parsers, Config.treesitter.custom_parsers or {})
 
     for lang, p in pairs(custom_parsers) do
       vim.treesitter.language.register(lang, p.filetype)
@@ -22,6 +24,7 @@ if Config.use_nvim_treesitter then
     local function inject_custom_parsers()
       local parsers = require('nvim-treesitter.parsers')
       for lang, p in pairs(custom_parsers) do
+        print('Setting up custom parser: ' .. lang)
         parsers[lang] = { install_info = p.install_info }
       end
     end
