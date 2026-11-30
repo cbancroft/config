@@ -1,0 +1,19 @@
+{{- /*
+  On Omarchy, only apply an allowlist of dotfiles so the HyDE-oriented configs
+  in this repo (hypr, waybar, kitty, zshrc, ...) don't clobber Omarchy defaults.
+  See docs/chezmoi-omarchy.md at the repo root.
+*/ -}}
+{{- if stat "/usr/share/omarchy" }}
+# Omarchy: ignore everything except the allowlist below
+*
+.*
+.config/**
+.local/**
+.chezmoiscripts/**
+!.config
+!.config/nvim
+!.config/nvim/**
+# To opt more in, add lines like:
+# !.config/tmux
+# !.config/tmux/**
+{{- end }}

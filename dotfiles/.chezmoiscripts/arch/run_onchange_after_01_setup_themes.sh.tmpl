@@ -1,4 +1,4 @@
-{{- if eq .osid "linux-arch" -}}
+{{- if and (eq .osid "linux-arch") (not (stat "/usr/share/omarchy")) -}}
 #!/bin/bash
 
 print_prompt() {
