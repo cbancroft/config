@@ -19,6 +19,9 @@ _G.Config = {
   use_codediff = true,
 
   -- lsp
+
+  -- other
+  use_sln2cc = true
 }
 
 vim.env.DOTFILES = vim.env.DOTFILES or vim.fs.normalize("~/.dotfiles")
