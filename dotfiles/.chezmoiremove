@@ -1,0 +1,7 @@
+# zshrc.d fragments that were renamed or retired; delete stale copies on every machine
+.config/zshrc.d/20-config.zsh
+.config/zshrc.d/60-prompt.zsh
+.config/zshrc.d/75-completions.zsh
+.config/zshrc.d/80-transparency.zsh
+.config/zshrc.d/95-nvm.zsh
+.config/zshrc.d/99-node-nvm.zsh

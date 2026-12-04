@@ -100,12 +100,15 @@ the `omarchy-zsh` package is installed (`/usr/share/omarchy-zsh/shell/all`) and 
 | Kind | Fragments | Runs |
 |---|---|---|
 | Omarchy only | `00-omarchy`, `05-omarchy-compat` | when `_omz=1` |
-| Fallback only | `10-locale`, `20-options`, the fallback half of `30-exports`, `40-tools`, `91-omarchy-aliases`, `98-syntax-highlighting` | when `_omz=0` |
-| Shared | `15-fpath`, `25-personal-options`, `30-exports` (personal half), `70-completion`, `80-fzf-tab`, `85-path`, `90-aliases`, `95-nvm`, `99-post` | always |
+| Fallback only | `10-locale`, `20-options`, the fallback half of `30-exports`, `40-tools`, `91-omarchy-aliases`, `95-fnm`, `98-syntax-highlighting` | when `_omz=0` |
+| Shared | `15-fpath`, `25-personal-options`, `30-exports` (personal half), `70-completion`, `80-fzf-tab`, `85-path`, `90-aliases`, `99-post` | always |
 
 - **The fallback fragments** hold a trimmed copy of omarchy-zsh's `zoptions`, `inits`, `aliases` and
   `fns`, so non-Omarchy machines get the same basic shell. On HyDE/Arch machines the tools come from
-  `.chezmoidata/packages.yaml` (zsh, starship, zoxide, fzf, bat, fd, eza, mise, zsh-syntax-highlighting).
+  `.chezmoidata/packages.yaml` (zsh, starship, zoxide, fzf, bat, fd, eza, mise, zsh-syntax-highlighting, fnm).
+- **Node**: on Omarchy, mise manages Node (`~/.config/mise/config.toml`). Elsewhere, `95-fnm.zsh`
+  loads fnm, which switches versions on `cd` from `.node-version`/`.nvmrc` files. Don't
+  configure node in mise on those machines too, or the two will fight over PATH.
 - **`05-omarchy-compat.zsh`** brings omarchy-zsh up to date with Omarchy's current bash defaults
   (EDITOR, aliases, herdr/rsw/ssh helpers). Delete entries from it as the package catches up.
 - **`~/.zshenv`** loads Omarchy's `env-bootstrap` when present (PATH, agent-account wrappers, mise

@@ -56,6 +56,7 @@ packages:
       - "fd"
       - "mise"
       - "zsh-syntax-highlighting"
+      - "fnm"
     aur:
       - "rofi-lbonn-wayland-git"
       - "swww-git"
