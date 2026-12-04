@@ -3,6 +3,11 @@
 [[ -f ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh ]] || return 0
 (( $+commands[fzf] )) || return 0
 
+# fzf-tab wraps whatever Tab is bound to when it loads. fzf has already bound
+# Tab to fzf-completion, which (below) hands off to fzf-tab: wrapping it would
+# loop forever ("job table full or recursion limit exceeded"). Give fzf-tab
+# zsh's built-in completion to wrap instead.
+bindkey '^I' expand-or-complete
 source ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
 
 zstyle ':completion:*' menu no                      # fzf-tab replaces the zsh menu
