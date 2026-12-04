@@ -1,9 +1,11 @@
 {{ if eq .chezmoi.os "linux" }}
+# A git clone, not an archive: tpm only treats plugins with a .git as installed
 [".config/tmux/plugins/tpm"]
-    type = "archive"
-    url = "https://github.com/tmux-plugins/tpm/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm.git"
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
 
 [".local/share/zsh/plugins/fzf-tab"]
     type = "git-repo"

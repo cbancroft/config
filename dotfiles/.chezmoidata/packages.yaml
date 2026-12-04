@@ -69,3 +69,49 @@ packages:
     cargo:
       - "tmux-sessionizer"
 
+  linux-ubuntu:
+    # System packages (Ubuntu 24.04+, including WSL2)
+    apt:
+      - "build-essential"   # C compiler for treesitter parsers, cargo builds
+      - "cmake"
+      - "pkg-config"
+      - "libssl-dev"
+      - "ca-certificates"
+      - "curl"
+      - "wget"
+      - "gpg"
+      - "git"
+      - "git-lfs"           # .gitconfig lfs filter
+      - "unzip"             # mason, win32yank
+      - "zip"
+      - "xz-utils"
+      - "locales"
+      - "zsh"
+      - "zsh-syntax-highlighting"
+      - "tmux"
+      - "jq"
+      - "keychain"          # zshrc.d/99-post.zsh
+      - "python3"
+      - "python3-venv"      # mason pip packages (ruff, mypy, yamllint)
+      - "python3-pip"
+      - "xdg-utils"
+      - "wslu"              # wslview: open URLs/files in Windows
+    # CLI tools installed globally with mise (apt versions are missing or too old:
+    # nvim must be 0.12+ for vim.pack, fzf 0.48+ for `fzf --zsh`).
+    # Use tool@version to pin.
+    mise:
+      - "neovim"
+      - "fzf"
+      - "starship"
+      - "eza"
+      - "zoxide"
+      - "bat"
+      - "fd"
+      - "ripgrep"
+      - "lazygit"
+      - "tree-sitter"       # nvim-treesitter (main) builds parsers with it
+      - "aqua:Schniz/fnm"   # Node versions (zshrc.d/95-fnm.zsh)
+      - "rust"              # rustup into ~/.rustup and ~/.cargo
+      - "cargo:tmux-sessionizer"  # tms (tmux keybindings)
+    # Node version fnm installs and makes default
+    node: "lts"

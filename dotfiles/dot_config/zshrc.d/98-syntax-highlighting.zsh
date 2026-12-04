@@ -2,5 +2,9 @@
 # it sees every ZLE widget defined before it.
 (( _omz )) && return 0
 
-[[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
-	source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Arch path, then Debian/Ubuntu path
+for f in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+	/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+	[[ -f $f ]] && { source $f; break; }
+done
+unset f

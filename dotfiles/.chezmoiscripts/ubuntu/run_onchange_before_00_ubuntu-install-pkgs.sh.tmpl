@@ -1,0 +1,57 @@
+{{- if eq .osid "linux-ubuntu" -}}
+{{- $pkgs := index .packages "linux-ubuntu" -}}
+#!/bin/bash
+# Ubuntu (incl. WSL2) packages: apt for the system, mise for CLI tools,
+# fnm for Node. Re-runs whenever packages.yaml changes.
+# package.yaml hash: {{ include ".chezmoidata/packages.yaml" | sha256sum }}
+set -euo pipefail
+
+step() { printf '\033[0;32m[%s]\033[0m %s\n' "$1" "$2"; }
+
+# --- apt ----------------------------------------------------------------------
+step APT "installing system packages..."
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+{{- range $pkgs.apt }}
+  {{ . }} \
+{{- end }}
+  ;
+
+# --- mise (from its apt repository, so `apt upgrade` keeps it current) ---------
+if ! command -v mise >/dev/null; then
+  step MISE "adding the mise apt repository..."
+  sudo install -dm 755 /etc/apt/keyrings
+  curl -fsSL https://mise.jdx.dev/gpg-key.pub | sudo tee /etc/apt/keyrings/mise-archive-keyring.pub >/dev/null
+  echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.pub arch=$(dpkg --print-architecture)] https://mise.jdx.dev/deb stable main" |
+    sudo tee /etc/apt/sources.list.d/mise.list >/dev/null
+  sudo apt-get update
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mise
+fi
+
+# rust must exist before cargo: tools build, so install tools one at a time, in order
+step MISE "installing CLI tools globally (~/.config/mise/config.toml)..."
+{{- range $pkgs.mise }}
+mise use --global --yes {{ . | quote }}
+{{- end }}
+
+# Put the mise tools on PATH for the rest of this script
+eval "$(mise env --shell bash)"
+
+# --- Node via fnm -------------------------------------------------------------
+{{- if eq $pkgs.node "lts" }}
+step FNM "installing the latest Node LTS..."
+fnm install --lts
+fnm default lts-latest
+{{- else }}
+step FNM "installing Node {{ $pkgs.node }}..."
+fnm install {{ $pkgs.node | quote }}
+fnm default {{ $pkgs.node | quote }}
+{{- end }}
+
+# --- Login shell --------------------------------------------------------------
+zsh_path=$(command -v zsh)
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$zsh_path" ]; then
+  step SHELL "making zsh the login shell..."
+  sudo chsh -s "$zsh_path" "$USER"
+fi
+{{ end -}}

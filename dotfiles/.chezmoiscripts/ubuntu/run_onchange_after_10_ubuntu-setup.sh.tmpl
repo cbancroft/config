@@ -1,0 +1,64 @@
+{{- if eq .osid "linux-ubuntu" -}}
+{{- $wsl := .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
+#!/bin/bash
+# Ubuntu (incl. WSL2) setup that needs the dotfiles in place. Re-runs when this
+# script changes.
+set -euo pipefail
+
+step() { printf '\033[0;32m[%s]\033[0m %s\n' "$1" "$2"; }
+command -v mise >/dev/null && eval "$(mise env --shell bash)"
+
+# --- Locale (zshrc.d/10-locale.zsh expects en_US.UTF-8) ----------------------
+if ! locale -a 2>/dev/null | grep -qi '^en_US\.utf8$'; then
+  step LOCALE "generating en_US.UTF-8..."
+  sudo locale-gen en_US.UTF-8
+  sudo update-locale LANG=en_US.UTF-8
+fi
+
+{{- if $wsl }}
+
+# --- WSL: Windows clipboard for nvim and tmux --------------------------------
+# nvim (lua/options.lua) and tmux use win32yank.exe when it is on PATH.
+mkdir -p "$HOME/.local/bin"
+if [ ! -x "$HOME/.local/bin/win32yank.exe" ]; then
+  step WSL "installing win32yank.exe..."
+  tmp=$(mktemp -d)
+  curl -fsSL -o "$tmp/win32yank.zip" \
+    https://github.com/equalsraf/win32yank/releases/download/v0.1.1/win32yank-x64.zip
+  unzip -o -q "$tmp/win32yank.zip" win32yank.exe -d "$tmp"
+  install -m 755 "$tmp/win32yank.exe" "$HOME/.local/bin/win32yank.exe"
+  rm -rf "$tmp"
+fi
+{{- end }}
+
+# --- tmux plugins (tpm itself comes from .chezmoiexternal.toml.tmpl) ----------
+# tpm's installer talks to a tmux server that has loaded tmux.conf. Use a
+# throwaway server in a private socket dir so a running tmux is never touched.
+if [ -x "$HOME/.config/tmux/plugins/tpm/bin/install_plugins" ]; then
+  step TMUX "installing tmux plugins..."
+  TMUX_TMPDIR=$(mktemp -d)
+  export TMUX_TMPDIR
+  unset TMUX
+  tmux new-session -d -s tpm-install
+  # tmux.conf starts tpm with `run -b`; wait for it to register itself
+  for _ in $(seq 50); do
+    tmux show-environment -g TMUX_PLUGIN_MANAGER_PATH >/dev/null 2>&1 && break
+    sleep 0.1
+  done
+  "$HOME/.config/tmux/plugins/tpm/bin/install_plugins" >/dev/null
+  tmux kill-server
+  rm -rf "$TMUX_TMPDIR"
+  unset TMUX_TMPDIR
+fi
+
+{{- if $wsl }}
+
+cat <<'NOTE'
+
+WSL setup done. On the Windows side:
+  - Set a Nerd Font in Windows Terminal (starship, eza and nvim use its icons).
+  - Restart the WSL session (`wsl --shutdown` from Windows) to start in zsh.
+  - Open nvim once to install plugins; mason then installs the LSP servers.
+NOTE
+{{- end }}
+{{ end -}}

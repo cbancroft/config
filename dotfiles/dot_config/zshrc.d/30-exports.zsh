@@ -17,3 +17,8 @@ export SUDO_EDITOR="$EDITOR"
 export BAT_THEME=ansi
 export MANROFFOPT="-c"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+
+# WSL: open URLs and files with Windows apps (wslu)
+if [[ $(</proc/sys/kernel/osrelease) == *[Mm]icrosoft* ]] && (( $+commands[wslview] )); then
+	export BROWSER=wslview
+fi

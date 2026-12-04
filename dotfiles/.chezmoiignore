@@ -27,3 +27,29 @@
 # !.config/tmux
 # !.config/tmux/**
 {{- end }}
+{{- if eq .osid "linux-ubuntu" }}
+# Ubuntu (incl. WSL2): ignore everything except the allowlist below.
+# See docs/chezmoi-ubuntu-wsl.md at the repo root.
+*
+.*
+.config/**
+.local/**
+.chezmoiscripts/arch/**
+!.gitconfig
+!.zshrc
+!.zshenv
+!.config
+!.config/zshrc.d
+!.config/zshrc.d/**
+!.config/starship.toml
+!.config/nvim
+!.config/nvim/**
+!.config/tmux
+!.config/tmux/**
+!.config/tms
+!.config/tms/**
+!.local
+!.local/share
+!.local/share/zsh
+!.local/share/zsh/**
+{{- end }}
