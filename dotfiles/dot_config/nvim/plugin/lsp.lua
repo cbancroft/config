@@ -141,4 +141,7 @@ require("lazyload").on_vim_enter(function()
       })
     end,
   })
+
+  -- Start IntelliJ after the shared LSP hooks are registered.
+  require("config.intellij_lsp").setup()
 end)

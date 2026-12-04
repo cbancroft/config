@@ -17,9 +17,30 @@ set.relativenumber = true
 -- Enable mouse mode, useful for resizing splits and such
 set.mouse = 'a'
 
--- Sync clipboard between OS and Neovim
---  Remove this option if you want your OS clipboard to remain separate.
---  See `:help clipboard`
+-- Sync clipboard between OS and Neovim. In WSL, prefer the Windows clipboard
+-- over a Linux display provider. See :help clipboard and :help clipboard-wsl.
+if vim.fn.has('wsl') == 1 then
+  if vim.fn.executable('win32yank.exe') == 1 then
+    gset.clipboard = {
+      name = 'Windows clipboard (win32yank)',
+      copy = { ['+'] = { 'win32yank.exe', '-i', '--crlf' }, ['*'] = { 'win32yank.exe', '-i', '--crlf' } },
+      paste = { ['+'] = { 'win32yank.exe', '-o', '--lf' }, ['*'] = { 'win32yank.exe', '-o', '--lf' } },
+      cache_enabled = 0,
+    }
+  elseif vim.fn.executable('powershell.exe') == 1 then
+    -- Explicit UTF-8 keeps non-ASCII text intact across the WSL process boundary.
+    local copy = { 'powershell.exe', '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+      '[Console]::InputEncoding = [System.Text.UTF8Encoding]::new(); Set-Clipboard -Value ([Console]::In.ReadToEnd())' }
+    local paste = { 'powershell.exe', '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+      '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); [Console]::Write(([string](Get-Clipboard -Raw)).Replace("`r`n", "`n"))' }
+    gset.clipboard = {
+      name = 'Windows clipboard (PowerShell)',
+      copy = { ['+'] = copy, ['*'] = copy },
+      paste = { ['+'] = paste, ['*'] = paste },
+      cache_enabled = 0,
+    }
+  end
+end
 set.clipboard = 'unnamedplus'
 
 -- Enable break indent

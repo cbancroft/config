@@ -19,6 +19,10 @@
       "rev": "6cd7280adead7f586db6fccbd15d2cac7e2188b9",
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
+    "intellij-lsp.nvim": {
+      "rev": "4e0ec7eda088dbf3e183107867d78cb4a4e31d1b",
+      "src": "https://github.com/JetBrains/intellij-lsp.nvim"
+    },
     "lazydev.nvim": {
       "rev": "01bc2aacd51cf9021eb19d048e70ce3dd09f7f93",
       "src": "https://github.com/folke/lazydev.nvim",
@@ -54,6 +58,10 @@
     "mini.test": {
       "rev": "86a2f85cca908077f29ab11565472e8055fa13e8",
       "src": "https://github.com/nvim-mini/mini.test"
+    },
+    "nvim-dap": {
+      "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+      "src": "https://github.com/mfussenegger/nvim-dap"
     },
     "nvim-lspconfig": {
       "rev": "229b79051b380377664edc4cbd534930154921a1",
