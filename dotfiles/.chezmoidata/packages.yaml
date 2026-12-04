@@ -95,7 +95,9 @@ packages:
       - "python3-venv"      # mason pip packages (ruff, mypy, yamllint)
       - "python3-pip"
       - "xdg-utils"
-      - "wslu"              # wslview: open URLs/files in Windows
+    # Installed only when the Ubuntu release has them
+    apt_optional:
+      - "wslu"              # wslview: open URLs/files in Windows (not in 26.04+)
     # CLI tools installed globally with mise (apt versions are missing or too old:
     # nvim must be 0.12+ for vim.pack, fzf 0.48+ for `fzf --zsh`).
     # Use tool@version to pin.

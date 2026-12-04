@@ -19,11 +19,14 @@ The allowlist is the `linux-ubuntu` block in `dotfiles/.chezmoiignore`.
 
 `dotfiles/.chezmoidata/packages.yaml` → `linux-ubuntu`:
 
-- **`apt`**: system packages (zsh, tmux, build tools, python3-venv, git-lfs, keychain, wslu, ...).
+- **`apt`**: system packages (zsh, tmux, build tools, python3-venv, git-lfs, keychain, ...).
+- **`apt_optional`**: installed only if the Ubuntu release has them. `wslu` is here because
+  Ubuntu 26.04 dropped it; without it `BROWSER=wslview` simply isn't set.
 - **`mise`**: CLI tools installed globally with `mise use --global`, written to
   `~/.config/mise/config.toml`. Ubuntu's versions are missing or too old here: nvim must be
   0.12+ for `vim.pack`, and fzf must be 0.48+ for `fzf --zsh`. mise itself comes from its apt
-  repository. Pin a tool with `tool@version`. Update everything with `mise up`.
+  repository; its key is stored as `/etc/apt/keyrings/mise-archive-keyring.asc` (apt 3.x, in
+  Ubuntu 26.04, ignores keyrings without a `.asc`/`.gpg` extension). Pin a tool with `tool@version`. Update everything with `mise up`.
 - **`node`**: the Node version fnm installs and sets as its default (`lts` = latest LTS).
 
 Two scripts in `dotfiles/.chezmoiscripts/ubuntu/` render only when `osid` is `linux-ubuntu`:
