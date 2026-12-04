@@ -10,7 +10,8 @@ machine would overwrite Omarchy's own configs:
 - `.chezmoiexternal.toml.tmpl`, which downloads tmux tpm into `~/.config/tmux/plugins/tpm`
 
 On Omarchy, chezmoi therefore runs in **allowlist mode**: it ignores everything by default and
-only manages the paths you opt in. Right now that's just `~/.config/nvim`.
+only manages the paths you opt in: `~/.config/nvim` and the zsh setup described in
+[zsh on Omarchy and elsewhere](#zsh-on-omarchy-and-elsewhere).
 
 ## How it works
 
@@ -26,6 +27,15 @@ only manages the paths you opt in. Right now that's just `~/.config/nvim`.
 !.config
 !.config/nvim
 !.config/nvim/**
+!.zshrc
+!.zshenv
+!.config/zshrc.d
+!.config/zshrc.d/**
+!.config/starship.toml
+!.local
+!.local/share
+!.local/share/zsh
+!.local/share/zsh/**
 {{- end }}
 ```
 
@@ -80,6 +90,30 @@ chezmoi doesn't delete files that exist in `~/.config/nvim` but not in the repo.
 target match the repo exactly, either remove the stale files yourself or rename the source dir
 to `dotfiles/dot_config/exact_nvim`. With `exact_`, chezmoi deletes any unmanaged files in that
 directory, so only rename it after you've reviewed the diff.
+
+## zsh on Omarchy and elsewhere
+
+`~/.zshrc` only loads `~/.config/zshrc.d/*.zsh` in order. `00-omarchy.zsh` sets `_omz=1` when
+the `omarchy-zsh` package is installed (`/usr/share/omarchy-zsh/shell/all`) and sources its
+`zoptions` and `all`. The other fragments come in three kinds:
+
+| Kind | Fragments | Runs |
+|---|---|---|
+| Omarchy only | `00-omarchy`, `05-omarchy-compat` | when `_omz=1` |
+| Fallback only | `10-locale`, `20-options`, the fallback half of `30-exports`, `40-tools`, `91-omarchy-aliases`, `98-syntax-highlighting` | when `_omz=0` |
+| Shared | `15-fpath`, `25-personal-options`, `30-exports` (personal half), `70-completion`, `80-fzf-tab`, `85-path`, `90-aliases`, `95-nvm`, `99-post` | always |
+
+- **The fallback fragments** hold a trimmed copy of omarchy-zsh's `zoptions`, `inits`, `aliases` and
+  `fns`, so non-Omarchy machines get the same basic shell. On HyDE/Arch machines the tools come from
+  `.chezmoidata/packages.yaml` (zsh, starship, zoxide, fzf, bat, fd, eza, mise, zsh-syntax-highlighting).
+- **`05-omarchy-compat.zsh`** brings omarchy-zsh up to date with Omarchy's current bash defaults
+  (EDITOR, aliases, herdr/rsw/ssh helpers). Delete entries from it as the package catches up.
+- **`~/.zshenv`** loads Omarchy's `env-bootstrap` when present (PATH, agent-account wrappers, mise
+  shims) and `~/.cargo/env`, for non-interactive shells too.
+- **fzf-tab** is a `git-repo` external at `~/.local/share/zsh/plugins/fzf-tab`, refreshed weekly.
+- **`starship.toml`** is Omarchy's stock minimal prompt, used on every machine.
+
+To test the fallback on an Omarchy machine: `ZSH_NO_OMARCHY=1 zsh -l`.
 
 ## Adding another app
 

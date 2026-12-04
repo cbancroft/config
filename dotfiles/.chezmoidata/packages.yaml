@@ -49,6 +49,13 @@ packages:
       - "eza"
       - "neofetch"
       - "fzf"
+      - "zsh"
+      - "starship"
+      - "zoxide"
+      - "bat"
+      - "fd"
+      - "mise"
+      - "zsh-syntax-highlighting"
     aur:
       - "rofi-lbonn-wayland-git"
       - "swww-git"

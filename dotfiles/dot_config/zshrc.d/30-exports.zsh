@@ -1,14 +1,19 @@
-if [ -f "$HOME/.pythonrc" ]; then
-	export PYTHONSTARTUP=$HOME/.pythonrc
-fi
-
-export EDITOR=nvim
-export PAGER=bat
+# Personal
+[[ -f $HOME/.pythonrc ]] && export PYTHONSTARTUP=$HOME/.pythonrc
 
 # Path to my second brain
 export SECOND_BRAIN=$HOME/brain
 
-export PYENV_ROOT=$HOME/.pyenv
-export PATH="$PYENV_ROOT/bin:$PATH"
-## eval "$(pyenv init --path)"
-eval "$(fzf --zsh)"
+if [[ -d $HOME/.pyenv ]]; then
+	export PYENV_ROOT=$HOME/.pyenv
+	path=("$PYENV_ROOT/bin" $path)
+fi
+
+# Fallback only: Omarchy's equivalents come from omarchy-zsh and 05-omarchy-compat.zsh
+(( _omz )) && return 0
+
+export EDITOR=nvim
+export SUDO_EDITOR="$EDITOR"
+export BAT_THEME=ansi
+export MANROFFOPT="-c"
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"

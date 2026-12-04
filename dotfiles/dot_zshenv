@@ -1,0 +1,15 @@
+# Read by every zsh, including non-interactive `zsh -c` (scripts, agents, editors).
+# Keep this light: environment only, nothing that prints or needs a terminal.
+
+typeset -U path fpath
+
+# Omarchy environment (OMARCHY_PATH, agent-account wrappers, mise shims, ~/.local/bin).
+# Same file Omarchy's ~/.bashrc sources; it is idempotent.
+if [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
+  emulate sh -c '. /usr/share/omarchy/default/bash/env-bootstrap'
+else
+  path+=("$HOME/.local/bin")
+fi
+
+# Rust toolchain (rustup)
+[[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
