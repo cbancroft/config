@@ -10,6 +10,7 @@
 .config/**
 .local/**
 .chezmoiscripts/**
+!.ideavimrc
 !.config
 !.config/nvim
 !.config/nvim/**
@@ -35,6 +36,7 @@
 .config/**
 .local/**
 .chezmoiscripts/arch/**
+!.ideavimrc
 !.gitconfig
 !.zshrc
 !.zshenv

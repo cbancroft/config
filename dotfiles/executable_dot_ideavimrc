@@ -1,0 +1,66 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+let mapleader=" "
+let localleader=" "
+set clipboard+=unnamedplus
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+
+set visualbell
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+
+set anyobject
+set quickscope
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+map <leader>cf <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
+
+nmap <leader><space> <Action>(GotoFile)
+nmap <leader>, <Action>(RecentFiles)
+nmap <leader>/ <Action>(FindInPath)
+nmap <leader>ss <Action>(FileStructurePopup)
+nmap <leader>sS <Action>(GotoSymbol)
+nmap gr <Action>(FindUsages)
+nmap <leader>sr <Action>(RecentFiles)
+nmap <leader>sR <Action>(RecentChangedFiles)
+nnoremap <leader>bb <C-^>
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>bo <Action>(CloseAllEditors)
+nmap [b <Action>(PreviousTab)
+nmap ]b <Action>(NextTab)
+nmap [e <Action>(GotoPreviousError)
+nmap ]e <Action>(GotoNextError)
+nmap ]] <Action>(GotoNextElementUnderCaretUsage)
+nmap [[ <Action>(GotoPrevElementUnderCaretUsage)
+nmap <leader>cr <Action>(UsageView.Rerun)
+nmap <leader>ft <Action>(ActivateTerminalToolWindow)
+nmap <leader>wm <Action>(ToggleDistractionFreeMode)
+nmap <leader>fa <Action>(GotoAction)
+nmap <leader>cd <Action>(FixDocComment)
+nmap <leader>cg <Action>(Generate)
+
