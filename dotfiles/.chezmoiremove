@@ -5,3 +5,10 @@
 .config/zshrc.d/80-transparency.zsh
 .config/zshrc.d/95-nvm.zsh
 .config/zshrc.d/99-node-nvm.zsh
+# tmux helper scripts replaced by tms (tmux-sessionizer)
+.config/tmux/ta
+.config/tmux/tmux-sessionizer
+.config/tmux/tmux-windowizer
+.config/tmux/tmux-cht.sh
+# catppuccin v1, installed by tpm before it moved to .config/tmux/themes/catppuccin
+.config/tmux/plugins/tmux

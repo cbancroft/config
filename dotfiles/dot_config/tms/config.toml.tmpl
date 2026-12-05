@@ -1,7 +1,46 @@
+# tms (tmux-sessionizer) config. Managed by chezmoi: edit the source
+# (dotfiles/dot_config/tms/config.toml.tmpl), not ~/.config/tms/config.toml.
+# `tms config ...`, `tms bookmark` and `tms marks set` write to this file, so
+# their changes are lost on the next `chezmoi apply`: add them here instead.
+# See docs/tms.md. `tms config list` shows the effective config.
+
+# Where `tms kill` lands, and what `tms switch` lists first
+default_session = "Work"
+session_sort_order = "LastAttached"
+
+# Matched as substrings of each directory's full path while searching
+excluded_dirs = ["/node_modules", "/.cache"]
+
+# Folders that aren't git repos but should show up in the `tms` picker
+bookmarks = [
+  "{{ .chezmoi.homeDir }}/.config",
+  "{{ .chezmoi.homeDir }}/.local/share/chezmoi",
+]
+
+# Top-level keys must come before the [tables] below.
+
+# Searched for git repos (missing folders are skipped). tms stops at the first
+# repo it finds, so depth only matters for folders of folders.
 [[search_dirs]]
 path = "{{ .chezmoi.homeDir }}/work"
-depth = 10
+depth = 4
 
 [[search_dirs]]
 path = "{{ .chezmoi.homeDir }}/git"
-depth = 10
+depth = 4
+
+[[search_dirs]]
+path = "{{ .chezmoi.homeDir }}/personal"
+depth = 4
+
+# Marks: `tms marks <n>`, bound to Alt+1..4 for 0..3 in tmux
+[marks]
+"0" = "{{ .chezmoi.homeDir }}/.local/share/chezmoi"
+# "1" = "{{ .chezmoi.homeDir }}/work/<project>"
+
+# Per-session startup scripts, run in a session's first pane when tms creates
+# it. The key is the session name (the folder name, dots replaced with "_").
+# Without an entry, tms runs <repo>/.tms-create if that exists.
+# nvim-split: nvim in the top 70%, a shell below.
+# [session_configs.<session>]
+# create_script = "{{ .chezmoi.homeDir }}/.config/tms/nvim-split"

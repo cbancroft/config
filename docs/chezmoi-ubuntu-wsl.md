@@ -9,7 +9,7 @@ like on Omarchy. Only the parts that make sense in a terminal-only environment a
 | `~/.config/starship.toml` | Omarchy's minimal prompt |
 | `~/.local/share/zsh/plugins/fzf-tab` | fzf-tab (git external) |
 | `~/.config/nvim/` | Neovim config |
-| `~/.config/tmux/`, `~/.config/tms/` | tmux (+ tpm external) and tmux-sessionizer |
+| `~/.config/tmux/`, `~/.config/tms/` | tmux (+ tpm external) and tms, see [tms.md](tms.md) |
 | `~/.gitconfig` | git config, including the work identity and lfs filter |
 
 Everything else (Hyprland, waybar, rofi, `~/bin` HyDE scripts, the Arch scripts) is ignored.
@@ -64,6 +64,14 @@ Then:
 
 Add it to the `apt` or `mise` list in `packages.yaml` and run `chezmoi apply`. The changed hash
 re-runs the install script.
+
+## catppuccin is pinned
+
+The catppuccin tmux theme is not a tpm plugin. `.chezmoiexternal.toml.tmpl` unpacks a pinned
+release (v2.3.2) into `~/.config/tmux/themes/catppuccin`, and `tmux.conf` sources it before
+setting `status-left`/`status-right`, as v2 requires. v2 renamed most options, so upgrade by
+changing the tag on purpose and checking the status bar. `.chezmoiremove` deletes the old
+tpm copy (`~/.config/tmux/plugins/tmux`).
 
 ## tpm is a git clone
 

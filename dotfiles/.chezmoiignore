@@ -24,9 +24,14 @@
 !.local/share
 !.local/share/zsh
 !.local/share/zsh/**
+# tmux and tms (replaces Omarchy's tmux.conf; see docs/tms.md)
+!.config/tmux
+!.config/tmux/**
+!.config/tms
+!.config/tms/**
 # To opt more in, add lines like:
-# !.config/tmux
-# !.config/tmux/**
+# !.config/kitty
+# !.config/kitty/**
 {{- end }}
 {{- if eq .osid "linux-ubuntu" }}
 # Ubuntu (incl. WSL2): ignore everything except the allowlist below.

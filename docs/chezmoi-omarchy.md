@@ -10,8 +10,10 @@ machine would overwrite Omarchy's own configs:
 - `.chezmoiexternal.toml.tmpl`, which downloads tmux tpm into `~/.config/tmux/plugins/tpm`
 
 On Omarchy, chezmoi therefore runs in **allowlist mode**: it ignores everything by default and
-only manages the paths you opt in: `~/.config/nvim` and the zsh setup described in
-[zsh on Omarchy and elsewhere](#zsh-on-omarchy-and-elsewhere).
+only manages the paths you opt in: `~/.config/nvim`, the zsh setup described in
+[zsh on Omarchy and elsewhere](#zsh-on-omarchy-and-elsewhere), and tmux + tms
+([tms.md](tms.md)). The repo's `tmux.conf` replaces Omarchy's default one (prefix `C-b`, not
+`C-Space`).
 
 ## How it works
 
@@ -27,6 +29,10 @@ only manages the paths you opt in: `~/.config/nvim` and the zsh setup described 
 !.config
 !.config/nvim
 !.config/nvim/**
+!.config/tmux
+!.config/tmux/**
+!.config/tms
+!.config/tms/**
 !.zshrc
 !.zshenv
 !.config/zshrc.d
@@ -52,7 +58,8 @@ only manages the paths you opt in: `~/.config/nvim` and the zsh setup described 
 - `.chezmoiscripts/**` keeps the Arch/HyDE `run_onchange_*` scripts out entirely.
 - The ignore file applies to every chezmoi command (`apply`, `diff`, `status`, `update`, `managed`),
   so a plain `chezmoi apply` is safe without passing target arguments.
-- The tpm external lands under `.config/tmux/`, which `.config/**` ignores.
+- The tpm external lands under `.config/tmux/`, which is allowlisted. The scripts that install
+  tmux plugins don't run on Omarchy: press `prefix I` in tmux once after the first apply.
 
 ### Guarding the scripts (second layer)
 
@@ -101,7 +108,7 @@ the `omarchy-zsh` package is installed (`/usr/share/omarchy-zsh/shell/all`) and 
 |---|---|---|
 | Omarchy only | `00-omarchy`, `05-omarchy-compat` | when `_omz=1` |
 | Fallback only | `10-locale`, `20-options`, the fallback half of `30-exports`, `40-tools`, `91-omarchy-aliases`, `95-fnm`, `98-syntax-highlighting` | when `_omz=0` |
-| Shared | `15-fpath`, `25-personal-options`, `30-exports` (personal half), `70-completion`, `80-fzf-tab`, `85-path`, `90-aliases`, `99-post` | always |
+| Shared | `15-fpath`, `25-personal-options`, `30-exports` (personal half), `70-completion`, `75-tms`, `80-fzf-tab`, `85-path`, `90-aliases`, `99-post` | always |
 
 - **The fallback fragments** hold a trimmed copy of omarchy-zsh's `zoptions`, `inits`, `aliases` and
   `fns`, so non-Omarchy machines get the same basic shell. On HyDE/Arch machines the tools come from
@@ -122,8 +129,8 @@ To test the fallback on an Omarchy machine: `ZSH_NO_OMARCHY=1 zsh -l`.
 
 1. Add the target to the allowlist in `dotfiles/.chezmoiignore`:
    ```
-   !.config/tmux
-   !.config/tmux/**
+   !.config/kitty
+   !.config/kitty/**
    ```
    For a top-level dotfile, add just the name, e.g. `!.zshrc`. For a dir under `~/.local`,
    add `!.local`, `!.local/share`, `!.local/share/<app>` and `!.local/share/<app>/**`.

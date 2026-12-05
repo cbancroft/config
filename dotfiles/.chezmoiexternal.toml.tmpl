@@ -7,6 +7,13 @@
     clone.args = ["--depth", "1"]
     pull.args = ["--ff-only"]
 
+# catppuccin tmux theme, pinned: v2 renamed every option, so upgrade on purpose
+[".config/tmux/themes/catppuccin"]
+    type = "archive"
+    url = "https://github.com/catppuccin/tmux/archive/refs/tags/v2.3.2.tar.gz"
+    exact = true
+    stripComponents = 1
+
 [".local/share/zsh/plugins/fzf-tab"]
     type = "git-repo"
     url = "https://github.com/Aloxaf/fzf-tab.git"

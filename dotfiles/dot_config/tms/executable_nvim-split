@@ -1,0 +1,7 @@
+#!/bin/sh
+# tms create script: nvim in the top 70% of the window, this shell below.
+# Use it from [session_configs.<name>] in config.toml, or link it as a repo's
+# .tms-create:  ln -s ~/.config/tms/nvim-split .tms-create
+pane=$(tmux split-window -vb -l 70% -c "$PWD" -P -F '#{pane_id}')
+tmux send-keys -t "$pane" nvim Enter
+clear
