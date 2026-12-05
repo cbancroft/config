@@ -33,6 +33,10 @@ depth = 4
 path = "{{ .chezmoi.homeDir }}/personal"
 depth = 4
 
+[[search_dirs]]
+path = "{{ .chezmoi.homeDir }}/code"
+depth = 4
+
 # Marks: `tms marks <n>`, bound to Alt+1..4 for 0..3 in tmux
 [marks]
 "0" = "{{ .chezmoi.homeDir }}/.local/share/chezmoi"
