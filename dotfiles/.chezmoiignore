@@ -29,6 +29,9 @@
 !.config/tmux/**
 !.config/tms
 !.config/tms/**
+# fzf defaults (FZF_DEFAULT_OPTS_FILE, set in zshrc.d/30-exports.zsh)
+!.config/fzf
+!.config/fzf/**
 # To opt more in, add lines like:
 # !.config/kitty
 # !.config/kitty/**
@@ -55,6 +58,9 @@
 !.config/tmux/**
 !.config/tms
 !.config/tms/**
+# fzf defaults (FZF_DEFAULT_OPTS_FILE, set in zshrc.d/30-exports.zsh)
+!.config/fzf
+!.config/fzf/**
 !.local
 !.local/share
 !.local/share/zsh

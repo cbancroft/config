@@ -9,6 +9,9 @@ if [[ -d $HOME/.pyenv ]]; then
 	path=("$PYENV_ROOT/bin" $path)
 fi
 
+# Shared fzf defaults (key bindings) for every fzf, including fzf-tab and zoxide
+export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fzf/fzfrc
+
 # Fallback only: Omarchy's equivalents come from omarchy-zsh and 05-omarchy-compat.zsh
 (( _omz )) && return 0
 

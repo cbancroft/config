@@ -1,0 +1,3 @@
+# Default options for every fzf invocation (read via $FZF_DEFAULT_OPTS_FILE).
+# Ctrl-Y accepts the selection, like Enter (matches Vim's completion menu).
+--bind=ctrl-y:accept
