@@ -35,3 +35,10 @@ _omarchy-bind-tab-completion
 # zoxide: `z <partial><Tab>` completes local directories via fzf-tab;
 # `z foo<Space><Tab>` opens zoxide's fzf picker over its database; `zi` picks
 # interactively.
+
+# fzf-tab hides the cursor while completing and shows it again when done. If a
+# completion is interrupted or errors out, it stays hidden, so show it at every
+# prompt. Only DECTCEM (?25h): terminfo's cnorm can also reset cursor blinking.
+autoload -Uz add-zsh-hook
+_show_cursor() { print -n '\e[?25h' }
+add-zsh-hook precmd _show_cursor
