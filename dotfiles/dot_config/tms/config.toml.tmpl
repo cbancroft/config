@@ -37,6 +37,11 @@ depth = 4
 path = "{{ .chezmoi.homeDir }}/code"
 depth = 4
 
+# Picker keys, added to tms's defaults. tms has its own picker, so fzf's
+# options (~/.config/fzf/fzfrc) don't apply to it.
+[shortcuts]
+"ctrl-y" = "confirm"
+
 # Marks: `tms marks <n>`, bound to Alt+1..4 for 0..3 in tmux
 [marks]
 "0" = "{{ .chezmoi.homeDir }}/.local/share/chezmoi"
